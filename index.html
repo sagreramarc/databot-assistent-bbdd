@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DataBot · Assistent de Bases de Dades</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗄️</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- BARRA LATERAL -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="logo">⛁</div>
+        <div>
+          <h1>DataBot</h1>
+          <p>Assistent de bases de dades</p>
+        </div>
+      </div>
+
+      <section class="panel">
+        <h2>Què puc fer</h2>
+        <ul class="features">
+          <li><b>Recomanar-te una base de dades</b> segons el teu projecte (relacional, documental, clau-valor, grafs…).</li>
+          <li><b>Explicar comandes</b> SQL i d'altres sistemes, amb exemples.</li>
+          <li>Ajudar-te a <b>dissenyar taules</b> i relacions.</li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <h2>Recomanació de BD</h2>
+        <div class="suggestions" data-group>
+          <button>Vull fer una app de reserves per a un gimnàs. Quina base de dades em recomanes?</button>
+          <button>Tinc una botiga online amb molts productes diferents. SQL o NoSQL?</button>
+          <button>Quina BD faig servir per a una xarxa social amb seguidors i amics?</button>
+          <button>Recomana'm una base de dades per a un projecte de classe senzill</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Comandes</h2>
+        <div class="suggestions" data-group>
+          <button>Explica'm les comandes CREATE TABLE, ALTER TABLE i DROP TABLE</button>
+          <button>Quina diferència hi ha entre INNER JOIN i LEFT JOIN?</button>
+          <button>Com faig servir GROUP BY i HAVING?</button>
+          <button>Diferència entre DELETE, TRUNCATE i DROP</button>
+          <button>Quines són les comandes bàsiques de MongoDB?</button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- XAT -->
+    <main class="chat">
+      <header class="topbar">
+        <button class="icon-btn menu" id="toggleSidebar" aria-label="Mostra el menú">☰</button>
+        <div class="status">
+          <span class="dot" id="statusDot"></span>
+          <span id="statusText">Llest</span>
+        </div>
+        <div class="top-actions">
+          <button class="btn ghost small" id="clearChat">Nova conversa</button>
+        </div>
+      </header>
+
+      <div class="messages" id="messages">
+        <div class="welcome" id="welcome">
+          <div class="welcome-logo">⛁</div>
+          <h2>Hola! Sóc el <span>DataBot</span>.</h2>
+          <p>Explica'm el teu projecte i et recomanaré <strong>quin tipus de base de dades</strong> et convé.
+            També et puc resoldre dubtes sobre <strong>comandes SQL</strong> i disseny de taules.</p>
+          <p class="muted">Funciono amb Google Gemini 3.5 Flash Lite.</p>
+        </div>
+      </div>
+
+      <form class="composer" id="composer">
+        <textarea id="input" rows="1" placeholder="Explica'm el teu projecte o pregunta'm una comanda…" autocomplete="off"></textarea>
+        <button type="submit" class="send" id="sendBtn" aria-label="Envia">➤</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
